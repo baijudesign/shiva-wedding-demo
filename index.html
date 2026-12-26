@@ -188,7 +188,7 @@ let ac;const chime=(v=.22)=>{try{ac??=new AudioContext();ac.resume();const t=ac.
 $('enter').onclick=()=>{if(T0)return;chime(.14);T0=performance.now();B.classList.add('go','in');setTimeout(()=>B.classList.remove('shut'),still?0:4200)};
 let ringId=0;$('bell').onclick=()=>{const b=$('bell');b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');$('end').classList.remove('lit');chime();
  // bring the temple into view first, then light it
- const a=scrollY,z=document.documentElement.scrollHeight-innerHeight,far=z-a>40,d=still?0:1900,t0=performance.now()+450,id=ringId=Math.random();
+ const a=scrollY,tr=$('tmp').getBoundingClientRect(),z=Math.min(document.documentElement.scrollHeight-innerHeight,a+tr.top+tr.height*.6-innerHeight/2),far=Math.abs(z-a)>40,d=still?0:1900,t0=performance.now()+450,id=ringId=Math.random();
  const light=()=>{if(ringId!==id)return;$('end').classList.add('lit');$('bm').textContent='ശുഭം, മംഗളം'};
  let stop=false;const halt=()=>{stop=true};['wheel','touchstart'].forEach(e=>addEventListener(e,halt,{once:true,passive:true}));
  if(far)(function go(){if(stop||ringId!==id)return;const k=d?cl((performance.now()-t0)/d):1;scrollTo(0,a+(z-a)*(k*k*(3-2*k)));if(k<1)requestAnimationFrame(go)})();
